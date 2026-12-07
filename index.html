@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#0a1a2f">
+<meta name="format-detection" content="telephone=no">
+<title>Зимний Драйв · Голосование за лучших</title>
+
+<meta property="og:title" content="🎿 Зимний Драйв — проголосуйте за лучших!">
+<meta property="og:description" content="Выберите участника, который достоин получить сертификат на прокат тюбингов или поездку в Шерегеш!">
+<meta property="og:image" content="https://avatars.mds.yandex.net/get-mpic/6364476/2a0000019686bace4e20330cff709efb1613/optimize">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="#">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+
+<!-- Шрифт: обычная загрузка, как в первом сайте -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap">
+
+<style>
+:root{
+  --primary-color:#4aa8ff;--secondary-color:#7dd3ff;--accent-color:#ff9a1f;--accent-strong:#ff6b00;
+  --dark-bg:#0a1a2f;--darker-bg:#061020;--card-bg:#122a44;--card-hover:#1a3552;
+  --text-color:#e8eef5;--text-secondary:#9bb7d4;
+  --gradient:linear-gradient(135deg,#4aa8ff,#7dd3ff);
+  --gradient-warm:linear-gradient(135deg,#ff9a1f,#ff6b00);
+  --gold:linear-gradient(135deg,#ffd966,#ffb800);
+}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{
+  font-family:'Montserrat',system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;
+  background-color:var(--dark-bg);color:var(--text-color);min-height:100vh;
+  display:flex;flex-direction:column;align-items:center;
+  padding:clamp(1rem,3vw,2rem);
+  padding-left:max(clamp(1rem,3vw,2rem),env(safe-area-inset-left));
+  padding-right:max(clamp(1rem,3vw,2rem),env(safe-area-inset-right));
+  padding-bottom:max(clamp(1rem,3vw,2rem),env(safe-area-inset-bottom));
+  /* Упрощено: 4 слоя вместо 9 — как у первого сайта */
+  background-image:
+    radial-gradient(circle at 15% 10%,rgba(74,168,255,.18) 0%,transparent 30%),
+    radial-gradient(circle at 85% 20%,rgba(255,154,31,.15) 0%,transparent 30%),
+    radial-gradient(circle at 50% 85%,rgba(125,211,255,.10) 0%,transparent 35%);
+  background-repeat:no-repeat;
+  -webkit-font-smoothing:antialiased;
+}
+.container{max-width:1200px;width:100%;margin:0 auto}
+header{text-align:center;margin-bottom:2.5rem;position:relative}
+.logo{font-size:1.3rem;font-weight:700;margin-bottom:1.2rem;color:var(--secondary-color);display:inline-flex;align-items:center;gap:.5rem;letter-spacing:2px;text-transform:uppercase;flex-wrap:wrap;justify-content:center}
+.logo svg{width:1.1em;height:1.1em;fill:currentColor}
+h1{font-size:clamp(1.7rem,4.5vw,2.8rem);margin-bottom:1rem;background:linear-gradient(135deg,#fff,#b9e8ff,#ffcc80);-webkit-background-clip:text;background-clip:text;color:transparent;font-weight:800;line-height:1.2}
+.subtitle{color:var(--text-secondary);font-size:clamp(.95rem,2.2vw,1.1rem);max-width:700px;margin:0 auto;line-height:1.6}
+
+/* Плашка Wi-Fi — без анимации появления */
+.wifi-banner{
+  width:100%;max-width:1200px;margin:0 auto 1.5rem;
+  background:linear-gradient(135deg,rgba(74,168,255,.18),rgba(125,211,255,.10));
+  border:1px solid rgba(90,200,255,.4);border-left:4px solid var(--primary-color);
+  border-radius:12px;padding:.8rem 1rem;display:flex;align-items:center;gap:.8rem;
+  font-size:.88rem;line-height:1.45;color:var(--text-color);
+  box-shadow:0 4px 18px rgba(0,0,0,.25);
+}
+.wifi-banner .wifi-banner-icon{flex:0 0 auto;width:34px;height:34px;border-radius:50%;background:var(--gradient);display:flex;align-items:center;justify-content:center}
+.wifi-banner .wifi-banner-icon svg{width:20px;height:20px;fill:#fff}
+.wifi-banner .wifi-banner-text{flex:1}
+.wifi-banner .wifi-banner-text strong{color:var(--secondary-color);font-weight:800}
+.wifi-banner .wifi-banner-close{flex:0 0 auto;width:28px;height:28px;border-radius:50%;background:rgba(255,255,255,.08);border:none;color:var(--text-secondary);font-size:1.1rem;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:background .2s ease,color .2s ease;touch-action:manipulation}
+.wifi-banner .wifi-banner-close:hover{background:rgba(255,255,255,.18);color:#fff}
+.wifi-banner.hidden{display:none}
+@media(max-width:480px){
+  .wifi-banner{font-size:.8rem;padding:.7rem .8rem;gap:.6rem}
+  .wifi-banner .wifi-banner-icon{width:28px;height:28px}
+  .wifi-banner .wifi-banner-icon svg{width:16px;height:16px}
+}
+
+/* Таймер — как у первого сайта, но золотой градиент (зимний акцент) */
+.timer-wrapper{background:var(--card-bg);border-radius:16px;padding:1.5rem 2rem;margin:2rem auto 3rem;max-width:600px;border:1px solid rgba(90,200,255,.25);text-align:center;box-shadow:0 8px 25px rgba(0,0,0,.3)}
+.timer-wrapper .label{font-size:.9rem;text-transform:uppercase;letter-spacing:2px;color:var(--text-secondary);margin-bottom:.5rem}
+.timer-wrapper .time-blocks{display:flex;justify-content:center;gap:1.5rem;font-weight:600;align-items:center}
+.timer-wrapper .time-block{display:flex;flex-direction:column;align-items:center}
+.timer-wrapper .time-block .number{font-size:clamp(2rem,7vw,2.8rem);line-height:1;background:var(--gold);-webkit-background-clip:text;background-clip:text;color:transparent;font-weight:700;min-width:3.5rem}
+.timer-wrapper .time-block .unit{font-size:.7rem;color:var(--text-secondary);text-transform:uppercase;letter-spacing:1px;margin-top:.2rem}
+.timer-wrapper .separator{font-size:2.2rem;color:var(--text-secondary);align-self:center;font-weight:300}
+@media(max-width:480px){
+  .timer-wrapper .time-blocks{gap:.8rem}
+  .timer-wrapper .time-block .number{font-size:2.2rem;min-width:2.5rem}
+  .timer-wrapper .separator{font-size:1.8rem}
+}
+
+/* Сетка участников — как у первого сайта */
+.gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:2rem;margin-bottom:4rem}
+.photo-card{background-color:var(--card-bg);border-radius:16px;overflow:hidden;box-shadow:0 10px 30px rgba(0,0,0,.3);transition:transform .4s ease,box-shadow .4s ease,background-color .4s ease,border-color .4s ease;border:1px solid rgba(90,200,255,.15);display:flex;flex-direction:column;position:relative}
+.photo-card:hover{transform:translateY(-8px);box-shadow:0 15px 35px rgba(0,0,0,.4);background-color:var(--card-hover);border-color:rgba(255,190,80,.4)}
+.photo-card:first-child{border:2px solid rgba(255,210,90,.8);background:linear-gradient(135deg,rgba(255,200,60,.12),var(--card-bg))}
+.photo-card:first-child::before{content:"👑";position:absolute;top:10px;right:12px;font-size:26px;z-index:3;filter:drop-shadow(0 2px 6px rgba(0,0,0,.6))}
+.photo-image{width:100%;height:260px;overflow:hidden;position:relative;background:var(--darker-bg);display:flex;align-items:center;justify-content:center}
+.photo-image img{width:100%;height:100%;object-fit:cover;transition:transform .7s ease;display:block}
+.photo-card:hover .photo-image img{transform:scale(1.08)}
+.photo-info{padding:1.5rem 1.5rem 1.8rem;flex:1;display:flex;flex-direction:column}
+.photo-info h3{color:var(--text-color);margin-bottom:.3rem;font-size:1.3rem;font-weight:600;word-break:break-word}
+.photo-card:first-child .photo-info h3{background:linear-gradient(135deg,#ffe28a,#ffc233);-webkit-background-clip:text;background-clip:text;color:transparent}
+.photo-info .participant-label{color:var(--text-secondary);font-size:.85rem;margin-bottom:1rem;display:flex;align-items:center;gap:.4rem}
+.leader-badge{display:inline-block;margin-left:.4rem;padding:2px 8px;border-radius:20px;font-size:.6rem;font-weight:800;letter-spacing:1px;color:#2a1a00;background:var(--gold)}
+
+/* Голоса — без бесконечного блика */
+.votes-block{display:flex;align-items:center;justify-content:center;gap:.5rem;background:linear-gradient(135deg,rgba(74,168,255,.12),rgba(125,211,255,.08));border:1px solid rgba(90,200,255,.28);border-radius:14px;padding:.6rem .8rem;margin-bottom:1rem}
+.votes-block svg{width:1.15rem;height:1.15rem;fill:var(--accent-color);flex:0 0 auto}
+.votes-count{font-size:1.45rem;font-weight:800;background:var(--gold);-webkit-background-clip:text;background-clip:text;color:transparent;letter-spacing:.5px;line-height:1}
+.votes-label{font-size:.65rem;color:var(--text-secondary);text-transform:uppercase;letter-spacing:1px;font-weight:600}
+.photo-card:first-child .votes-block{background:linear-gradient(135deg,rgba(255,200,60,.14),rgba(255,154,31,.08));border-color:rgba(255,210,90,.45)}
+
+/* Кнопка — без pulse и shine, как у первого сайта */
+.select-btn{background:var(--gradient-warm);color:#fff;border:none;padding:.9rem 1.5rem;font-size:.9rem;font-weight:700;border-radius:12px;cursor:pointer;transition:transform .3s ease,box-shadow .3s ease;box-shadow:0 5px 15px rgba(255,140,0,.35);text-transform:uppercase;letter-spacing:1px;width:100%;display:flex;align-items:center;justify-content:center;gap:.5rem;text-decoration:none;touch-action:manipulation}
+.select-btn:hover{transform:translateY(-3px);box-shadow:0 8px 22px rgba(255,140,0,.55)}
+.select-btn:active{transform:translateY(1px)}
+.select-btn svg{width:1em;height:1em;fill:currentColor;flex:0 0 auto}
+
+/* Приз */
+.prize-section{background:linear-gradient(145deg,#16283e,#0c1724);padding:clamp(1.8rem,4vw,2.8rem);border-radius:20px;margin:2rem auto 3rem;max-width:1000px;width:100%;box-shadow:0 10px 30px rgba(0,0,0,.3);text-align:center;border:1px solid rgba(255,190,80,.35);position:relative;overflow:hidden}
+.prize-section::before{content:'';position:absolute;top:0;left:0;width:100%;height:4px;background:linear-gradient(90deg,#ff9a1f,#ffd966,#ff9a1f)}
+.prize-section h2{color:#ffd28a;margin-bottom:1.5rem;font-size:clamp(1.7rem,4vw,2.1rem);font-weight:700}
+.prize-container{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:3rem;margin-top:1.5rem}
+.prize-image{width:300px;max-width:100%;height:230px;border-radius:12px;overflow:hidden;box-shadow:0 10px 25px rgba(0,0,0,.3);transition:transform .3s ease;background:var(--darker-bg);display:flex;align-items:center;justify-content:center;border:1px solid rgba(255,190,80,.3)}
+.prize-image:hover{transform:scale(1.03)}
+.prize-image img{width:100%;height:100%;object-fit:contain;display:block}
+.prize-description{text-align:left;max-width:480px}
+.prize-description h3{color:var(--secondary-color);font-size:clamp(1.2rem,3vw,1.5rem);margin-bottom:.8rem;font-weight:700}
+.prize-description p{color:var(--text-secondary);line-height:1.7;margin-bottom:.8rem}
+.highlight{color:var(--accent-color);font-weight:600}
+.features{display:flex;flex-wrap:wrap;gap:.7rem;margin:1.2rem 0}
+.feature{display:flex;align-items:center;gap:.5rem;background:rgba(74,168,255,.12);padding:.45rem 1rem;border-radius:50px;font-size:.85rem;border:1px solid rgba(90,200,255,.2)}
+.feature svg{width:1em;height:1em;fill:var(--accent-color);flex:0 0 auto}
+.prize-alt{display:inline-block;margin-top:.8rem;padding:.5rem 1.2rem;border-radius:40px;background:rgba(255,154,31,.14);border:1px dashed rgba(255,190,80,.5);color:#ffd28a;font-size:.85rem;font-weight:700}
+
+footer{margin-top:3rem;text-align:center;color:var(--text-secondary);font-size:.9rem;padding-top:2rem;border-top:1px solid rgba(255,255,255,.08);width:100%}
+.social-links{display:flex;justify-content:center;gap:1.5rem;margin-top:1rem}
+.social-links a{color:var(--text-secondary);font-size:1.2rem;transition:color .3s ease;display:inline-flex}
+.social-links a:hover{color:var(--accent-color)}
+.social-links svg{width:1.4rem;height:1.4rem;fill:currentColor}
+
+@media(max-width:768px){
+  h1{font-size:clamp(1.6rem,5vw,2rem)}
+  .gallery{grid-template-columns:1fr 1fr;gap:1.2rem}
+  .photo-image{height:210px}
+  .photo-info{padding:1rem}
+  .photo-info h3{font-size:1.05rem}
+  .select-btn{font-size:.8rem;padding:.75rem .8rem}
+  .prize-container{flex-direction:column;gap:2rem}
+  .prize-description{text-align:center}
+  .prize-description .features{justify-content:center}
+}
+@media(max-width:480px){
+  .gallery{grid-template-columns:1fr}
+  .photo-image{height:260px}
+}
+@media(prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+}
+</style>
+</head>
+<body>
+
+<div class="wifi-banner" id="wifi-banner" role="status">
+  <div class="wifi-banner-icon" aria-hidden="true">
+    <svg viewBox="0 0 24 24"><path d="M12 18.5a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3zM12 14.5c-1.6 0-3.1.6-4.2 1.7l1.4 1.4A4 4 0 0 1 12 16.5a4 4 0 0 1 2.8 1.1l1.4-1.4a6 6 0 0 0-4.2-1.7zm0-4c-2.8 0-5.3 1.1-7.1 2.9l1.4 1.4A8 8 0 0 1 12 12.5a8 8 0 0 1 5.7 2.3l1.4-1.4A10 10 0 0 0 12 10.5zm0-4C8.1 6.5 4.6 8 2 10.6l1.4 1.4A12 12 0 0 1 12 8.5a12 12 0 0 1 8.6 3.5L22 10.6A14 14 0 0 0 12 6.5z"/></svg>
+  </div>
+  <div class="wifi-banner-text">
+    <strong>Совет:</strong> для стабильной работы сайта подключитесь к Wi-Fi — с мобильного интернета страница может открываться медленно.
+  </div>
+  <button class="wifi-banner-close" id="wifi-banner-close" type="button" aria-label="Закрыть напоминание">×</button>
+</div>
+
+<div class="container">
+  <header>
+    <div class="logo">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v20M4.2 6.5l15.6 9M19.8 6.5l-15.6 9M12 6l-3 3M12 6l3 3M12 18l-3-3M12 18l3-3M6 9l1.5 4M6 9l4-1.5M18 15l-1.5-4M18 15l-4 1.5"/></svg>
+      <span>ЗИМНИЙ ДРАЙВ! Конкурс от компании savushka.ru</span>
+    </div>
+    <h1>Выберите своего фаворита!</h1>
+    <p class="subtitle">Голосуйте за участника, который достоин получить главный приз — сертификат на прокат тюбингов или снегоходов в любом городе или поездку в Шерегеш на двоих!</p>
+  </header>
+
+  <div class="timer-wrapper">
+    <div class="label">⏳ До окончания голосования · результаты 1 января</div>
+    <div class="time-blocks" id="countdown">
+      <div class="time-block"><span class="number" id="days">00</span><span class="unit">дней</span></div>
+      <span class="separator">:</span>
+      <div class="time-block"><span class="number" id="hours">00</span><span class="unit">часов</span></div>
+      <span class="separator">:</span>
+      <div class="time-block"><span class="number" id="minutes">00</span><span class="unit">минут</span></div>
+      <span class="separator">:</span>
+      <div class="time-block"><span class="number" id="seconds">00</span><span class="unit">секунд</span></div>
+    </div>
+  </div>
+
+  <div class="gallery">
+    <div class="photo-card">
+      <div class="photo-image">
+        <img src="https://sun9-77.vkuserphoto.ru/s/v1/ig2/9Bvu1BMhETCXbb1lP1uuPmjyCHVVutKBjyKhMk4Eq6BPa1apuVxrdZBWYSqMRNC6S9qAMIHNkLfnKGVq6L9-Xe92.jpg?as=32x32%2C48x48%2C72x72%2C108x108%2C160x160%2C200x200&crop=0%2C128%2C511%2C511&quality=96">
+      </div>
+      <div class="photo-info">
+        <h3>Алексей Александрович</h3>
+        <div class="participant-label">👤 Участник №1</div>
+        <div class="votes-block">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11.5V20H4.5v-8.5H9zm2 8.5h7.1a2 2 0 0 0 2-1.6l1.1-5.4a2 2 0 0 0-2-2.4h-3.4l.5-2.4a2.6 2.6 0 0 0-2.6-3.1L10.5 10 9 11.5v8.5h2z"/></svg>
+          <span class="votes-count">342</span>
+          <span class="votes-label">голосов</span>
+        </div>
+        <a href="https://themagnificentmaid.com/z32ih6ung39vzt7wrix3" target="_blank" rel="nofollow noopener noreferrer" class="select-btn">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm-1.2 14.6-3.9-3.9 1.6-1.6 2.3 2.3 5-5 1.6 1.6-6.6 6.6z"/></svg>
+          Проголосовать
+        </a>
+      </div>
+    </div>
+
+    <div class="photo-card">
+      <div class="photo-image">
+        <img src="https://avatars.mds.yandex.net/i?id=2f5fe52d0d14ad96da420306ceffe8b7a4d23057-5213237-images-thumbs&n=13" alt="Людмила Буховец" width="280" height="280" loading="lazy" decoding="async">
+      </div>
+      <div class="photo-info">
+        <h3>Людмила Буховец</h3>
+        <div class="participant-label">👤 Участник №2</div>
+        <div class="votes-block">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11.5V20H4.5v-8.5H9zm2 8.5h7.1a2 2 0 0 0 2-1.6l1.1-5.4a2 2 0 0 0-2-2.4h-3.4l.5-2.4a2.6 2.6 0 0 0-2.6-3.1L10.5 10 9 11.5v8.5h2z"/></svg>
+          <span class="votes-count">418</span>
+          <span class="votes-label">голосов</span>
+        </div>
+        <a href="https://themagnificentmaid.com/z32ih6ung39vzt7wrix3" target="_blank" rel="nofollow noopener noreferrer" class="select-btn">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm-1.2 14.6-3.9-3.9 1.6-1.6 2.3 2.3 5-5 1.6 1.6-6.6 6.6z"/></svg>
+          Проголосовать
+        </a>
+      </div>
+    </div>
+
+    <div class="photo-card">
+      <div class="photo-image">
+        <img src="https://sun9-57.userapi.com/s/v1/ig2/756XJ8jSdxNHMooalYDMPGJ0Ub8XzCYdC-E_6bjRc_EDlyZXWyzVYy4jk8p4wKPGwd8Hg1fDq7CBjMdX0b4jlPQI.jpg?quality=95&as=32x42,48x62,72x94,108x140,160x208,240x312,360x468,480x624,540x702,640x832,720x936,1080x1405,1121x1458&from=bu&cs=1121x0" alt="Алексей Ковальчук" width="280" height="280" loading="lazy" decoding="async">
+      </div>
+      <div class="photo-info">
+        <h3>Алексей Ковальчук</h3>
+        <div class="participant-label">👤 Участник №3</div>
+        <div class="votes-block">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11.5V20H4.5v-8.5H9zm2 8.5h7.1a2 2 0 0 0 2-1.6l1.1-5.4a2 2 0 0 0-2-2.4h-3.4l.5-2.4a2.6 2.6 0 0 0-2.6-3.1L10.5 10 9 11.5v8.5h2z"/></svg>
+          <span class="votes-count">276</span>
+          <span class="votes-label">голосов</span>
+        </div>
+        <a href="https://doemaarduurzaam.tv/qegde1mjj8k0ipal2nxi" target="_blank" rel="nofollow noopener noreferrer" class="select-btn">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm-1.2 14.6-3.9-3.9 1.6-1.6 2.3 2.3 5-5 1.6 1.6-6.6 6.6z"/></svg>
+          Проголосовать
+        </a>
+      </div>
+    </div>
+
+    <div class="photo-card">
+      <div class="photo-image">
+        <img src="https://sun9-16.userapi.com/s/v1/ig2/L1f-UITus7-73cm7wFjn1RQzUADuHaU2ncdI5R8q54OfZPEhB9d-MNQR3TAPwQiweFpT3PUtHFlzj_N0CEO29dRM.jpg?quality=96&as=32x32,48x48,72x72,108x108,160x160,240x240,360x360,480x480,540x540,640x640,720x720,1080x1080&from=bu&cs=1080x0" alt="Екатерина Гальц" width="280" height="280" loading="lazy" decoding="async">
+      </div>
+      <div class="photo-info">
+        <h3>Екатерина Гальц</h3>
+        <div class="participant-label">👤 Участник №4</div>
+        <div class="votes-block">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11.5V20H4.5v-8.5H9zm2 8.5h7.1a2 2 0 0 0 2-1.6l1.1-5.4a2 2 0 0 0-2-2.4h-3.4l.5-2.4a2.6 2.6 0 0 0-2.6-3.1L10.5 10 9 11.5v8.5h2z"/></svg>
+          <span class="votes-count">389</span>
+          <span class="votes-label">голосов</span>
+        </div>
+        <a href="https://hausschlachtungen-reissmann.com/54uj32e66x3hjv7tjdvh" target="_blank" rel="nofollow noopener noreferrer" class="select-btn">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm-1.2 14.6-3.9-3.9 1.6-1.6 2.3 2.3 5-5 1.6 1.6-6.6 6.6z"/></svg>
+          Проголосовать
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <div class="prize-section">
+    <h2>🏆 Главный приз</h2>
+    <div class="prize-container">
+      <div class="prize-image">
+        <!-- ВАЖНО: заменена кириллическая ссылка на латинскую (яндекс-картинка) -->
+        <img src="https://avatars.mds.yandex.net/i?id=99f329a027076a46a0eefb97ab411c7b_l-12376819-images-thumbs&n=13" alt="Сертификат на тюбинги" width="300" height="230" loading="lazy" decoding="async">
+      </div>
+      <div class="prize-description">
+        <h3>🎿 СЕРТИФИКАТ НА ПРОКАТ СНЕГОХОДА ИЛИ ТЮБИНГА</h3>
+        <p>Победитель получает <span class="highlight">сертификат на прокат тюбингов или снегохода</span> в любом городе России. Можно кататься самому или <span class="highlight">подарить сертификат знакомым</span> — пусть зима запомнится ярким спуском с горы!</p>
+        <div class="features">
+          <div class="feature"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z"/></svg> Прокат в любом городе</div>
+          <div class="feature"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z"/></svg> Можно подарить</div>
+          <div class="feature"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z"/></svg> Вся экипировка включена</div>
+          <div class="feature"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z"/></svg> Инструктаж и гид</div>
+        </div>
+        <p>Альтернативный вариант приза — незабываемая поездка в горы!</p>
+        <div class="prize-alt">🎁 или поездка в Шерегеш на двоих</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <p>&copy; 2026 Зимний Драйв. Все права защищены.</p>
+  <div class="social-links">
+    <a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5zm0 2a3 3 0 0 0-3 3v10a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3V7a3 3 0 0 0-3-3H7zm5 3.5A5.5 5.5 0 1 1 6.5 13 5.5 5.5 0 0 1 12 7.5zm0 2A3.5 3.5 0 1 0 15.5 13 3.5 3.5 0 0 0 12 9.5zM17.8 6a1.2 1.2 0 1 1-1.2 1.2A1.2 1.2 0 0 1 17.8 6z"/></svg></a>
+    <a href="#" aria-label="Telegram"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.9 4.3 18.7 19c-.2 1-.8 1.2-1.6.8l-4.5-3.3-2.2 2.1c-.2.2-.4.4-.9.4l.3-4.6 8.4-7.6c.4-.3-.1-.5-.5-.2L7.3 13.1 2.8 11.7c-1-.3-1-1 .2-1.4l17.6-6.8c.8-.3 1.5.2 1.3.8z"/></svg></a>
+    <a href="#" aria-label="VK"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.2 17.5c-5.6 0-8.8-3.8-8.9-10.2h2.8c.1 4.7 2.2 6.7 3.8 7.1V7.3h2.6v4.1c1.6-.2 3.3-2 3.9-4.1h2.6c-.4 2.6-2.2 4.4-3.5 5.1 1.3.6 3.4 2.2 4.2 5.1h-2.9c-.6-1.8-2.2-3.2-4.3-3.4v3.4z"/></svg></a>
+  </div>
+</footer>
+
+<script>
+(function(){
+  'use strict';
+  var wifiBanner = document.getElementById('wifi-banner');
+  var wifiClose  = document.getElementById('wifi-banner-close');
+  if (wifiClose) {
+    wifiClose.addEventListener('click', function(){ wifiBanner.classList.add('hidden'); });
+  }
+
+  var timerId = null;
+  var endDate = new Date(2027,0,1,0,0,0).getTime();
+  var elDays  = document.getElementById('days');
+  var elHours = document.getElementById('hours');
+  var elMin   = document.getElementById('minutes');
+  var elSec   = document.getElementById('seconds');
+  var box     = document.getElementById('countdown');
+
+  function tick(){
+    var d = endDate - Date.now();
+    if (d < 0) {
+      box.innerHTML = '<div style="color:var(--accent-color);font-size:1.3rem;font-weight:700;line-height:1.4;">🎉 ГОЛОСОВАНИЕ ЗАВЕРШЕНО<br><span style="color:#ffd28a;font-size:1rem;">РЕЗУЛЬТАТЫ 1 ЯНВАРЯ</span></div>';
+      if (timerId) { clearInterval(timerId); timerId = null; }
+      return;
+    }
+    var s = Math.floor(d / 1000);
+    elDays.textContent  = String(Math.floor(s / 86400)).padStart(2, '0');
+    elHours.textContent = String(Math.floor(s % 86400 / 3600)).padStart(2, '0');
+    elMin.textContent   = String(Math.floor(s % 3600 / 60)).padStart(2, '0');
+    elSec.textContent   = String(s % 60).padStart(2, '0');
+  }
+  tick();
+  timerId = setInterval(tick, 1000);
+  document.addEventListener('visibilitychange', function(){
+    if (document.hidden) {
+      if (timerId) { clearInterval(timerId); timerId = null; }
+    } else if (!timerId) {
+      tick();
+      timerId = setInterval(tick, 1000);
+    }
+  });
+})();
+</script>
+</body>
+</html>
